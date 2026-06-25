@@ -9,10 +9,26 @@
 - `.env`：集中管理版本、端口和数据库参数
 - `.dockerignore`：减少构建上下文
 
+## 获取源码
+
+先克隆本仓库：
+
+```bash
+git clone https://github.com/githubjkk/itop-docker.git
+cd itop-docker
+```
+
+如需查看或参考 iTop 官方源码，也可以单独克隆：
+
+```bash
+git clone https://github.com/Combodo/iTop.git
+```
+
+> 当前 Docker 部署方式默认基于 iTop 官方发布包构建，并不会在构建过程中直接使用 `Combodo/iTop` 源码仓库内容。
+
 ## 快速开始
 
 ```bash
-cp .env .env.local 2>/dev/null || true
 docker compose up -d --build
 ```
 
