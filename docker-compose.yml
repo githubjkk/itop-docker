@@ -1,0 +1,39 @@
+services:
+  db:
+    image: mysql:8.0
+    container_name: itop-db
+    restart: unless-stopped
+    command: --default-authentication-plugin=mysql_native_password --sql-mode=""
+    environment:
+      MYSQL_DATABASE: ${MYSQL_DATABASE}
+      MYSQL_USER: ${MYSQL_USER}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+    volumes:
+      - db_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-p${MYSQL_ROOT_PASSWORD}"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  itop:
+    build:
+      context: .
+      args:
+        ITOP_VERSION: ${ITOP_VERSION}
+    container_name: itop-app
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "${ITOP_PORT}:80"
+    environment:
+      ITOP_VERSION: ${ITOP_VERSION}
+    volumes:
+      - itop_data:/var/www/html
+
+volumes:
+  db_data:
+  itop_data:
